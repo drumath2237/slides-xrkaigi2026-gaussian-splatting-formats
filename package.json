@@ -4,20 +4,20 @@
   "private": true,
   "scripts": {
     "build": "slidev build",
-    "dev": "slidev --open",
+    "dev": "slidev",
     "export": "slidev export"
   },
   "dependencies": {
     "@iconify-json/bi": "^1.2.7",
     "@iconify-json/twemoji": "^1.2.5",
     "@iconify-json/uim": "^1.2.3",
-    "@slidev/cli": "^53.0.0",
+    "@slidev/cli": "^53.2.0",
     "@slidev/rough-notation": "^0.1.0",
     "@slidev/theme-default": "latest",
     "@slidev/theme-seriph": "latest",
-    "vue": "^3.5.44"
+    "vue": "^3.5.46"
   },
   "devDependencies": {
-    "playwright-chromium": "^1.64.1"
+    "playwright-chromium": "^1.65.1"
   }
 }
