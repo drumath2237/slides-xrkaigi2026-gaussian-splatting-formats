@@ -6,6 +6,6 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    base: "/slides-vuefes-custom-renderer/",
+    base: "/slides-xrkaigi2026-gaussian-splatting-formats/",
   };
 });
