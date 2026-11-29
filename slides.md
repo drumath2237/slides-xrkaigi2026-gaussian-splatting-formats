@@ -49,6 +49,12 @@ layout: two-cols
 hideInToc: true
 ---
 
+<style>
+.slidev-layout {
+    font-size: 1.1rem
+}
+</style>
+
 ## にー兄さん
 
 ソフトウェアエンジニア@HoloLab inc.
@@ -84,3 +90,99 @@ layout: section
 <br/>
 
 ## （公開予定）
+
+---
+level: 2
+---
+
+# 本日のお話
+
+<br/>
+
+PLY, SPZ, LCC,...  
+3DGSのフォーマットって（実は）たくさんありますよね
+
+<v-click>
+
+どんな特徴を持っているか知っていますか？
+
+</v-click>
+
+
+<v-click>
+
+最適なフォーマットの選択はできていますか？
+</v-click>
+
+<v-click>
+
+## → 本日は”フォーマット”について深堀っていきます
+
+※スキャンとかモデル作成についての話ではなく  
+　3DGSを利用する観点でのお話になります
+
+</v-click>
+
+
+---
+level: 2
+---
+
+# 本日のゴール
+
+<br/>
+
+- 3DGSのデータについて詳しくなる
+- 3DGSファイルフォーマットの最適な選択ができるようになる
+
+<br>
+
+# ターゲット / 要求知識
+
+<br>
+
+- 普段3DGSを扱っているエンジニアやPM
+- 3D Gaussian Splattingの基礎知識がある
+- 大学数学・コンピュータサイエンスの基礎知識があるとより良いです
+
+---
+level: 2
+---
+
+# アジェンダ
+
+<Toc :maxDepth="1"/>
+
+---
+src: ./pages/part1.md
+---
+
+---
+src: ./pages/part2.md
+---
+
+---
+src: ./pages/part3.md
+---
+
+---
+src: ./pages/part4.md
+---
+
+---
+layout: center
+---
+
+# おわりに
+
+---
+level: 2
+---
+
+# まとめ
+
+---
+level: 2
+---
+
+# 参考文献
