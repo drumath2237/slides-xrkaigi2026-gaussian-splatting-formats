@@ -35,21 +35,14 @@ comark: true
     font-size: 3.2rem;
     line-height: 1;
 }
-
-img.logo{
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 160px;
-}
 </style>
 
-# Web3Dライブラリを作って
-# [Vue Custom Renderer]{style="color:#33CCFF"} の
-# 仕組みを理解しよう
+# 多種多様な
+# 3DGS[データフォーマット]{style="color:#33CCFF"}を
+# 整理して理解しよう
 
 ### にー兄さん[@ninisan_drumath](https://twitter.com/ninisan_drumath)
-### Vue Fes Japan 2026
+### XR Kaigi 2026
 
 ---
 layout: two-cols
@@ -60,10 +53,10 @@ hideInToc: true
 
 ソフトウェアエンジニア@HoloLab inc.
 
-- Babylon.js勉強会運営
-- Iwaken Lab.
-- Microsoft MVP for  
-  Developer Technologies (2024~)
+- Microsoft MVP for Developer Technologies
+- 『現実世界を拡張するWebXRプログラミング』  
+SoftwareDesign誌にて連載中
+- Babylon.js勉強会 / Iwaken Lab. / 3DGS Meetup
 
 <br/>
 
@@ -76,11 +69,10 @@ Android XR / 3D Gaussian Splatting
 - <bi-github /> [@drumath2237](https:github.com/drumath2237)
 - <bi-bluesky /> [@drumath2237.bsky.social](https://bsky.app/profile/drumath2237.bsky.social)
 
-
 ::right::
 
-<img src="https://pbs.twimg.com/profile_images/1113849253548269568/4uy_K_LA_400x400.png" class="rounded-lg h-60 ml-20"/>
-<img src="/images/realavatar.jpg" class="rounded-lg h-60 ml-50"/>
+<img src="https://pbs.twimg.com/profile_images/1113849253548269568/4uy_K_LA_400x400.png" class="rounded-lg h-65 ml-20"/>
+<img src="/images/realavatar.jpg" class="rounded-lg h-45 ml-65 mt--10"/>
 
 ---
 hidenToc: true
