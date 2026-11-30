@@ -59,9 +59,41 @@ $$
 
 ---
 level: 2
+layout: two-cols-header
 ---
 
 # ガウシアンの定義 (2/2)
+
+::left::
+
+Gaussian Splattingのデータが$N$個の  
+ガウシアンを持つとき$i$番目のカーネルを$G_i(x)$
+
+ただし$G_i(x)$はカメラに対して適切にプロジェクションされている（原典での$\Sigma'$への変換）  
+またガウシアンはカメラに近い順にソートされている
+
+$i$番目のガウシアンの不透明度を$\alpha$としたとき、  
+寄与率$\alpha_i$はこう書ける
+
+$$
+\alpha_i  = \alpha G_i(x)
+$$
+
+また$i$番目のガウシアンの色を$c_i$としたとき、  
+最終的に画面に出力される輝度値$C$はこう書ける
+
+$$
+C = \sum_{i \in N}{c_i \alpha_i \prod_{j=1}^{i-1}{(1-\alpha_j)}  }
+$$
+
+::right::
+
+<img src="/images/color.png" class="ml-10 mt--10" />
+
+<div class="ml-15">
+ボリュメトリックレンダリングにおける<br/>
+前方からの輝度・透過度積算のイメージ
+</div>
 
 ---
 level: 2
