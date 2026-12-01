@@ -74,10 +74,54 @@ level: 2
 
 ---
 level: 2
-layout: two-cols-header
+layout: two-cols
 ---
 
 # PLY(.ply)
+
+<br/>
+
+- 原典の論文でも使用されたフォーマット
+- 一番古く、有名なフォーマットなのではないか
+- 既存の汎用3Dフォーマットを転用したもの
+  - 点群にはよく使われるけど3DGS専用ではない
+- 愚直に数値データを詰めていくので  
+データが大きくなりがち
+- ASCIIとBinaryで選べるが、  
+基本的にはBinaryを選ぶ
+
+[^1]: 3D Gaussian Splatting for Real-Time Radiance Field Rendering
+
+::right::
+
+PLYヘッダの例
+
+```sh
+ply
+format binary_little_endian 1.0
+element vertex 270335
+property float x
+property float y
+property float z
+property float f_dc_0
+property float f_dc_1
+property float f_dc_2
+property float f_rest_0
+property float f_rest_1
+property float f_rest_2
+...
+property float f_rest_43
+property float f_rest_44
+property float opacity
+property float scale_0
+property float scale_1
+property float scale_2
+property float rot_0
+property float rot_1
+property float rot_2
+property float rot_3
+end_header
+```
 
 ---
 level: 2
@@ -85,6 +129,23 @@ layout: two-cols-header
 ---
 
 # SPLAT(.splat)
+
+::left::
+
+- おそらく[antimatter15/splat](https://github.com/antimatter15/splat)で初めて使われた
+- 2023年からWeb実装があり、古株なフォーマット
+- シンプルながらに洗練されていて、使いやすい
+- RGBAはSH0係数ではなく計算済みの色で  
+8bitに圧縮
+- クオータニオンの各成分も8bitに圧縮
+- 全体が32byteに収まっている
+  - パディングもヘッダもない
+  - ファイルサイズを32で割ればスプラット数
+- デメリットとして**1次以降のSHは非サポート**
+
+::right::
+
+<img src="/images/splat_layout.png" />
 
 ---
 level: 2
