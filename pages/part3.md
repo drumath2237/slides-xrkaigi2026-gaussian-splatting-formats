@@ -60,15 +60,14 @@ level: 2
 <br/>
 
 - 古典フォーマット系
-  - PLY(.ply)
-  - SPLAT(.splat)
+  - PLY (.ply)
+  - SPLAT (.splat)
 - モダン系
-  - SPZ(.spz)
-  - SOG(.sog)
-  - RAD(.rad)
+  - SPZ (.spz)
+  - SOG (.sog)
 - コンテナ・その他系
-  - LCC(.lcc/.lcc2)
-  - glTF(.glb)
+  - LCC (.lcc2)
+  - glTF (.glb)
 
 ※分類は私のオリジナルです
 
@@ -77,7 +76,7 @@ level: 2
 layout: two-cols
 ---
 
-# PLY(.ply)
+# PLY (.ply)
 
 <br/>
 
@@ -128,7 +127,7 @@ level: 2
 layout: two-cols-header
 ---
 
-# SPLAT(.splat)
+# SPLAT (.splat)
 
 ::left::
 
@@ -152,7 +151,7 @@ level: 2
 layout: two-cols-header
 ---
 
-# SPZ(.spz)
+# SPZ (.spz)
 
 ::left::
 
@@ -232,7 +231,7 @@ level: 2
 layout: two-cols-header
 ---
 
-# SOG(.sog)
+# SOG (.sog)
 
 ::left::
 
@@ -277,7 +276,7 @@ level: 2
 layout: two-cols-header
 ---
 
-# LCC(.lcc/.lcc2)
+# LCC (.lcc2)
 
 ::left::
 
@@ -342,7 +341,7 @@ level: 2
 layout: two-cols-header
 ---
 
-# glTF(.glb)
+# glTF (.glb)
 
 ::left::
 
