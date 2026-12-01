@@ -5,7 +5,8 @@
   "scripts": {
     "build": "slidev build",
     "dev": "slidev",
-    "export": "slidev export"
+    "export": "slidev export",
+    "preview": "pnpx vite preview"
   },
   "dependencies": {
     "@iconify-json/bi": "^1.2.7",
