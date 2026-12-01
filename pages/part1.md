@@ -1,8 +1,10 @@
 ---
-layout: center
+layout: section
+title: 3D Gaussian Splattingとは何か
 ---
 
-# 3D Gaussian Splattingとは何か
+# 3D Gaussian Splatting
+# とは何か
 
 ---
 level: 2

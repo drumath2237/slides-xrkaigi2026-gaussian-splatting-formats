@@ -1,8 +1,10 @@
 ---
-layout: center
+layout: section
+title: Gaussian Splattingのデータについて
 ---
 
-# Gaussian Splattingのデータについて
+# Gaussian Splattingの
+# データについて
 
 ---
 level: 2

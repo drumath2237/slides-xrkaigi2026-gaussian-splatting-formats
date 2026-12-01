@@ -1,8 +1,10 @@
 ---
-layout: center
+layout: section
+title: 様々なGaussian Splattingのファイルフォーマット
 ---
 
-# 様々なGaussian Splattingのファイルフォーマット
+# 様々なGaussian Splattingの
+# ファイルフォーマット
 
 ---
 level: 2
