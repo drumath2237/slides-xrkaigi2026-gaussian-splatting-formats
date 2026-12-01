@@ -166,11 +166,7 @@ src: ./pages/part3.md
 ---
 
 ---
-src: ./pages/part4.md
----
-
----
-layout: center
+layout: section
 ---
 
 # おわりに
@@ -179,10 +175,47 @@ layout: center
 level: 2
 ---
 
-# まとめ
+<style>
+.slidev-layout {
+    font-size:1.3rem
+}
+</style>
+
+# まとめ / 昨今の3DGSフォーマットの潮流
+
+<br/>
+
+<v-clicks>
+
+3DGSファイルは巨大化しがちという課題
+
+各フォーマットで圧縮効率を高める工夫がされてきた
+
+3DGSへの需要が増す中で  
+巨大な3DGSデータをツールで効率的に扱いたいニーズも生まれる
+
+デコード効率化やチャンク分割、LoDといった  
+ツールでの扱いやすさを考慮したフォーマット仕様も生まれている
+
+ニーズが増していく中、  
+どんな工夫ができるのか、何ができるようになるのか  
+まだまだ楽しみな分野です
+
+</v-clicks>
 
 ---
 level: 2
 ---
 
 # 参考文献
+
+- 3D Gaussian Splatting for Real-Time Radiance Field Rendering  
+https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/
+- "KHR_gaussian_splatting" - KhronosGroup/glTF  
+https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_gaussian_splatting/
+- SPZ 4 リリース—より軽量に、より高速に、より将来性を高めた設計へ  
+https://www.nianticspatial.com/blog/spz4
+- Streamed SOGフォーマット  
+https://developer.playcanvas.com/ja/user-manual/gaussian-splatting/formats/streamed-sog/
+- LCC2 Data Organization Format White Paper  
+https://github.com/xgrids/LCC2Whitepaper
