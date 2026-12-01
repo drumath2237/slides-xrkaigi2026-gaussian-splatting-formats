@@ -254,12 +254,11 @@ PlayCanvas(SuperSplat)が仕様策定をリード
 
 ---
 level: 2
-layout: two-cols-header
 ---
 
 # Streamed SOG
 
-::left::
+<br/>
 
 SOGをベースにしたストリーミング向けフォーマット
 
@@ -273,30 +272,70 @@ SOGをベースにしたストリーミング向けフォーマット
 - `lod-meta.json` がシーン全体の構造を管理
 - Environment Splatで背景Gaussianも管理
 
-::right::
-
-<div class="ml-45 mr-35">
-
-```
-Spatial Tree
-      │
- ┌────┴────┐
- A         B
-┌─┴─┐     ┌─┴─┐
-A1  A2    B1  B2
-│   │     │   │
-LOD LOD   LOD LOD
-│   │     │   │
-SOG SOG   SOG SOG
-```
-
-</div>
-
 ---
 level: 2
+layout: two-cols-header
 ---
 
 # LCC(.lcc/.lcc2)
+
+::left::
+
+- XGRIDSが仕様策定を進めている
+- XGRIDS製のソフトウェアで作成できるが、  
+SuperSplatなども扱える
+- 空間をOctreeで分割し階層的に管理
+- 空間チャンクとLODを扱える
+- チャンク内のSplatデータには **既存のフォーマットを利用**
+  - SOG / SPZ / PLYに対応
+  - LCC2自体は圧縮方式を規定しない
+- 空間管理とSplatのエンコード方式を分離した設計
+
+::right::
+
+<div class="flex flex-col items-center justify-center gap-3 h-full ml-8">
+
+  <div class="border-2 border-blue-400 rounded-lg p-3 w-3/4 text-center">
+    <div class="font-bold">LCC2</div>
+    <div class="text-xs opacity-60">Spatial Tree / LOD</div>
+  </div>
+
+  <div class="text-2xl opacity-50">↓</div>
+
+  <div class="grid grid-cols-2 gap-3 w-full">
+    <div class="border rounded-lg p-3 text-center">
+      <div class="font-bold">Chunk A</div>
+      <div class="text-xs opacity-60">LOD 0</div>
+    </div>
+    <div class="border rounded-lg p-3 text-center">
+      <div class="font-bold">Chunk B</div>
+      <div class="text-xs opacity-60">LOD 0</div>
+    </div>
+    <div class="border rounded-lg p-3 text-center">
+      <div class="font-bold">Chunk C</div>
+      <div class="text-xs opacity-60">LOD 1</div>
+    </div>
+    <div class="border rounded-lg p-3 text-center">
+      <div class="font-bold">Chunk D</div>
+      <div class="text-xs opacity-60">LOD 1</div>
+    </div>
+  </div>
+
+  <div class="text-2xl opacity-50">↓</div>
+
+  <div class="flex gap-3 w-full">
+    <div class="border border-green-500 rounded-lg p-3 flex-1 text-center">
+      <div class="font-bold">SOG</div>
+      <div class="text-xs opacity-60">WebP</div>
+    </div>
+    <div class="border border-green-500 rounded-lg p-3 flex-1 text-center">
+      <div class="font-bold">SPZ</div>
+      <div class="text-xs opacity-60">Binary</div>
+    </div>
+  </div>
+
+  <div class="text-xs opacity-50">概念図：各チャンクは同一形式のSplatデータを参照</div>
+</div>
 
 ---
 level: 2
