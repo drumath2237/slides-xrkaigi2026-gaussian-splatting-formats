@@ -339,6 +339,22 @@ SuperSplatなども扱える
 
 ---
 level: 2
+layout: two-cols-header
 ---
 
 # glTF(.glb)
+
+::left::
+
+<br/>
+
+- Khronosが中心となって仕様策定している  
+3Dモデルフォーマット
+- glTFには拡張という形で3D系ベンダーなどが機能を追加できる
+- KHR_gaussian_splatting拡張でサポート
+- ここでは非圧縮形式だが  
+KHR_gaussian_splatting_compression_spz_2が提案中
+
+::right::
+
+<img src="/images/gltf_x.png" class="ml-5" />
