@@ -149,15 +149,148 @@ layout: two-cols-header
 
 ---
 level: 2
+layout: two-cols-header
 ---
 
 # SPZ(.spz)
 
+::left::
+
+- Niantic Spatialが仕様策定をリード
+- Scaniverseで使えることにより普及
+  - 主要なエコシステムでのサポート
+  - glTF拡張の提案も進んでいる
+- 3DGSにおけるJPEGを謳っており  
+SPLATよりもさらに洗練
+
+[nianticlabs/spz](https://github.com/nianticlabs/spz)にて仕様が公開されているほか  
+C++, Web(wasm), Python実装も含まれている
+
+2026年5月にはv4が発表され  
+大胆なデータ構造の変更が起きた
+
+::right::
+
+<img src="/images/racoon.png" class="ml-5 mt--5"/>
+
+<div class="ml-5">
+    
+公式サンプルの`racoonfamily`
+
+</div>
+
 ---
 level: 2
+layout: two-cols
+---
+
+# SPZ ~v3
+
+<br/>
+
+v1~v3までは小さめだが圧縮効率に効くアプデ
+
+- 各データのエンコード
+  - Positionは24bitに圧縮
+  - ScaleやRotationの各要素も8bitに圧縮
+    - 対数スケールで保持したりRotの詰め方に工夫あり
+  - Opacity・Color・SHも8bitに圧縮
+
+最後にGzip圧縮をかける
+
+SPLATとは違い、  
+splat単位ではなくデータ型ごとに詰める  
+→Gzip圧縮効率が良くなる
+
+::right::
+
+# SPZ 4
+
+<div class="ml-5">
+
+2026年5月に[公式ブログ](https://www.nianticspatial.com/blog/spz4)にてv4が発表
+
+v3までとはガラッと中身が変わっているので注意
+
+GzipでなくZstandardを採用し  
+各データをフレームに分割  
+→各フレームを **並列デコードできるようになった**
+
+プレーンテキストヘッダーを採用  
+→メタデータが圧縮データの外に出てきた
+
+ベンダー拡張が可能になった  
+3DGSではなかなか見ない特徴  
+Adobeの拡張が追加されているのが多い
+
+（SHが4次までサポートされているのも面白い）
+
+</div>
+
+---
+level: 2
+layout: two-cols-header
 ---
 
 # SOG(.sog)
+
+::left::
+
+PlayCanvas(SuperSplat)が仕様策定をリード
+
+エンコード方式が”イカツい”
+
+- WebPの高度な圧縮技術を利用
+- WebP圧縮がかかりやすいように2次元ソート（PLASアルゴリズム）
+- 各データを順番にWebP画像のピクセルとして記録
+  - positionは16bit非負整数にエンコードして上下8bitで画像を分割
+  - scaleやrot、colorは8bitに圧縮
+  - 圧縮の際にcodebook方式を使うことで線形補完よりも綺麗になる
+  - SHは近傍のガウシアンでクラスタリングした代表値をcentroidsに保存し、データを削減
+
+::right::
+
+<img src="/images/sogimg.png" class="w-100 ml-10"/>
+
+---
+level: 2
+layout: two-cols-header
+---
+
+# Streamed SOG
+
+::left::
+
+SOGをベースにしたストリーミング向けフォーマット
+
+空間チャンクによる分割とLoDのどちらも実現
+
+- シーンをBinary Spatial Treeで分割
+- 各Leaf NodeがAABBとLODごとのデータ参照を持つ
+- LODごとにSOGチャンクを生成
+  - 各チャンクは独立したSOGデータセット
+  - チャンク内はMorton Orderでソート
+- `lod-meta.json` がシーン全体の構造を管理
+- Environment Splatで背景Gaussianも管理
+
+::right::
+
+<div class="ml-45 mr-35">
+
+```
+Spatial Tree
+      │
+ ┌────┴────┐
+ A         B
+┌─┴─┐     ┌─┴─┐
+A1  A2    B1  B2
+│   │     │   │
+LOD LOD   LOD LOD
+│   │     │   │
+SOG SOG   SOG SOG
+```
+
+</div>
 
 ---
 level: 2
